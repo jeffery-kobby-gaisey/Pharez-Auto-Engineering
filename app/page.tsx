@@ -4,14 +4,12 @@ import Hero from "@/components/Hero";
 import Slideshow from "@/components/Slideshow";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
-import TestimonialCard from "@/components/TestimonialCard";
 import BookingForm from "@/components/BookingForm";
 import MapEmbed from "@/components/MapEmbed";
 import EmergencyBanner from "@/components/EmergencyBanner";
 import FaqAccordion from "@/components/FaqAccordion";
 import Newsletter from "@/components/Newsletter";
-import StarRating from "@/components/StarRating";
-import { WHY_CHOOSE, SERVICES, TESTIMONIALS } from "@/lib/data";
+import { WHY_CHOOSE, SERVICES } from "@/lib/data";
 import { SITE, telLink, whatsappLink } from "@/lib/site";
 
 export default function HomePage() {
@@ -132,48 +130,6 @@ export default function HomePage() {
       <div className="py-4">
         <EmergencyBanner />
       </div>
-
-      {/* TESTIMONIALS */}
-      <section className="section">
-        <div className="container-px">
-          <SectionHeading
-            eyebrow="Customer Testimonials"
-            title={
-              <>
-                Loved by drivers across{" "}
-                <span className="text-gradient">Accra</span>
-              </>
-            }
-            subtitle="Don't just take our word for it — here's what our customers say about their experience at Pharez Auto."
-          />
-          <Reveal>
-            <div className="mx-auto mt-8 flex w-fit items-center gap-4 rounded-2xl border border-navy/10 bg-charcoal/60 px-6 py-4">
-              <span className="font-display text-4xl font-extrabold text-navy">
-                {SITE.rating.toFixed(1)}
-              </span>
-              <div>
-                <StarRating value={5} />
-                <p className="mt-1 text-xs text-silver-dark">
-                  Based on {SITE.reviewCount} Google reviews
-                </p>
-              </div>
-            </div>
-          </Reveal>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {TESTIMONIALS.map((t, i) => (
-              <Reveal key={t.name} delay={i % 3}>
-                <TestimonialCard testimonial={t} index={i} />
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <Link href="/reviews" className="btn-secondary">
-              Read more reviews <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* CONTACT + BOOKING */}
       <section id="booking" className="section bg-ink-800/50">

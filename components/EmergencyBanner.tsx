@@ -5,7 +5,7 @@ export default function EmergencyBanner() {
   return (
     <section className="relative overflow-hidden">
       <div className="container-px">
-        <div className="relative flex flex-col items-center gap-5 overflow-hidden rounded-3xl bg-flame-500 p-8 text-center shadow-flame sm:flex-row sm:justify-between sm:text-left">
+        <div className="relative flex flex-col items-center gap-5 overflow-hidden rounded-3xl bg-flame-gradient p-8 text-center shadow-flame sm:flex-row sm:justify-between sm:text-left">
           <div className="relative flex items-center gap-4">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur">
               <AlertTriangle className="h-7 w-7 text-white" />

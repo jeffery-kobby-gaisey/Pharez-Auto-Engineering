@@ -1,6 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
-  Wrench,
   Phone,
   MapPin,
   Clock,
@@ -18,18 +18,14 @@ export default function Footer() {
       <div className="container-px grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
         <div className="lg:col-span-1">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-flame-500 shadow-flame">
-              <Wrench className="h-5 w-5 text-white" />
-            </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-lg font-extrabold text-navy">
-                Pharez<span className="text-flame-500">.</span>
-              </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-silver-dark">
-                Auto &amp; Engineering
-              </span>
-            </span>
+          <Link href="/" className="inline-flex items-center" aria-label={`${SITE.name} — home`}>
+            <Image
+              src="/logo.jpg"
+              alt={`${SITE.name} logo`}
+              width={200}
+              height={200}
+              className="h-16 w-auto"
+            />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-silver-dark">
             {SITE.tagline} Your trusted auto repair and engineering workshop in

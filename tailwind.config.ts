@@ -8,55 +8,69 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Light page / section / card surfaces
+        // Light page / section / card surfaces (Uncle Fitter neutrals)
         ink: {
           DEFAULT: "#ffffff",
           900: "#ffffff",
-          800: "#f4f6fa",
-          700: "#eaeef4",
-          600: "#dfe5ee",
+          800: "#f8f9fa",
+          700: "#f1f3f5",
+          600: "#e5e7eb",
         },
         charcoal: {
           DEFAULT: "#ffffff",
-          light: "#f4f6fa",
+          light: "#f8f9fa",
         },
-        // Brand navy — headings, logo, deep accents
+        // Brand dark — headings, logo, deep accents (Uncle Fitter #1a1a2e)
         navy: {
-          DEFAULT: "#16265c",
-          50: "#eef1f8",
-          400: "#4a5fa8",
-          600: "#23398a",
-          700: "#1b2e6f",
-          800: "#16265c",
-          900: "#101d46",
+          DEFAULT: "#1a1a2e",
+          50: "#eeeef3",
+          400: "#52526a",
+          600: "#26263f",
+          700: "#1f1f36",
+          800: "#1a1a2e",
+          900: "#141426",
         },
-        // Text tones (dark-on-light)
+        // Text tones (Uncle Fitter grays)
         silver: {
-          DEFAULT: "#5b6573",
-          light: "#3a4250",
-          dark: "#7b8696",
+          DEFAULT: "#6b7280",
+          light: "#374151",
+          dark: "#9ca3af",
         },
-        // Red accent (replaces the old orange flame)
+        // Primary red accent (Uncle Fitter #dc2626)
         flame: {
-          DEFAULT: "#e11d2a",
-          50: "#fdecec",
-          400: "#ef4452",
-          500: "#e11d2a",
-          600: "#c4111e",
-          700: "#9e0c17",
+          DEFAULT: "#dc2626",
+          50: "#fef2f2",
+          400: "#ef4444",
+          500: "#dc2626",
+          600: "#b91c1c",
+          700: "#991b1b",
+        },
+        // Warm amber (Uncle Fitter #f59e0b / #f9a01a) — pairs with red in gradients
+        amber: {
+          DEFAULT: "#f59e0b",
+          50: "#fffbeb",
+          400: "#f9a01a",
+          500: "#f59e0b",
+          600: "#d97706",
+          700: "#b45309",
         },
         ember: {
-          DEFAULT: "#e11d2a",
-          light: "#f43f3f",
+          DEFAULT: "#dc2626",
+          light: "#ef4444",
         },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "system-ui", "sans-serif"],
       },
+      backgroundImage: {
+        "flame-gradient": "linear-gradient(135deg, #f9a01a 0%, #dc2626 100%)",
+        "radial-glow":
+          "radial-gradient(circle at 50% 0%, rgba(245,158,11,0.12) 0%, transparent 55%)",
+      },
       boxShadow: {
-        flame: "0 10px 40px -12px rgba(225,29,42,0.35)",
-        card: "0 12px 34px -16px rgba(22,38,92,0.22)",
+        flame: "0 10px 40px -12px rgba(220,38,38,0.38)",
+        card: "0 12px 34px -16px rgba(26,26,46,0.20)",
       },
       keyframes: {
         "fade-up": {

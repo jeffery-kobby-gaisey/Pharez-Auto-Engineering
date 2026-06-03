@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone, Wrench } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { NAV_LINKS, SITE, telLink } from "@/lib/site";
 
 export default function Navbar() {
@@ -39,18 +40,15 @@ export default function Navbar() {
       }`}
     >
       <nav className="container-px flex h-[72px] items-center justify-between">
-        <Link href="/" className="group flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-flame-500 shadow-flame">
-            <Wrench className="h-5 w-5 text-white" />
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-lg font-extrabold tracking-tight text-navy">
-              Pharez<span className="text-flame-500">.</span>
-            </span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-silver-dark">
-              Auto &amp; Engineering
-            </span>
-          </span>
+        <Link href="/" className="group flex items-center" aria-label={`${SITE.name} — home`}>
+          <Image
+            src="/logo.jpg"
+            alt={`${SITE.name} logo`}
+            width={180}
+            height={180}
+            priority
+            className="h-12 w-auto transition-transform group-hover:scale-105 sm:h-14"
+          />
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">

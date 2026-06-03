@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Phone, Star, MapPin, Clock, ShieldCheck } from "lucide-react";
 import { SITE, telLink } from "@/lib/site";
@@ -17,20 +18,14 @@ const fadeUp = {
 export default function Hero() {
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-[72px]">
-      {/* Background image */}
-      <div className="absolute inset-0 -z-20">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center" />
-        <div className="absolute inset-0 bg-white/85" />
-      </div>
+      {/* Soft warm glow backdrop (keeps the section clean, image lives on the right) */}
+      <div className="absolute inset-0 -z-10 bg-radial-glow" />
+      <div className="absolute -left-32 top-24 -z-10 h-80 w-80 rounded-full bg-amber-400/10 blur-3xl" />
 
-      <div className="container-px grid w-full gap-12 py-16 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-7">
-          <motion.div
-            custom={0}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-          >
+      <div className="container-px grid w-full items-center gap-12 py-16 lg:grid-cols-2">
+        {/* LEFT — copy */}
+        <div>
+          <motion.div custom={0} variants={fadeUp} initial="hidden" animate="visible">
             <span className="eyebrow">
               <span className="flex h-2 w-2 animate-pulse rounded-full bg-flame-500" />
               Trusted Auto Workshop in Accra
@@ -54,7 +49,7 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-6 max-w-xl text-lg leading-relaxed text-silver-dark"
+            className="mt-6 max-w-xl text-lg leading-relaxed text-silver"
           >
             Professional diagnostics, maintenance, and repair services in Accra.
             Reliable workmanship and affordable pricing — every vehicle, every
@@ -82,7 +77,7 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-silver-dark"
+            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-silver"
           >
             <span className="flex items-center gap-2">
               <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
@@ -98,46 +93,57 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Floating glass card */}
+        {/* RIGHT — photo with overlapping stats card */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.5, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5"
+          transition={{ delay: 0.4, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto w-full max-w-xl lg:mx-0"
         >
-          <div className="relative ml-auto max-w-md animate-float rounded-3xl border border-navy/10 bg-white p-7 shadow-card">
-            <div className="absolute -right-3 -top-3 flex items-center gap-1.5 rounded-full bg-flame-500 px-4 py-1.5 text-xs font-bold text-white shadow-flame">
+          {/* Image panel */}
+          <div className="relative h-[400px] overflow-hidden rounded-[2rem] border border-navy/10 shadow-card sm:h-[480px] lg:h-[560px]">
+            <Image
+              src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=80"
+              alt="Pharez mechanic carrying out expert auto repairs in the Accra workshop"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 580px"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-900/45 via-transparent to-transparent" />
+            {/* 5★ RATED badge */}
+            <div className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-flame-gradient px-4 py-1.5 text-xs font-bold text-white shadow-flame">
               <ShieldCheck className="h-4 w-4" /> 5★ RATED
             </div>
-            <h3 className="font-display text-xl font-bold text-navy">
+          </div>
+
+          {/* Floating stats card */}
+          <div className="absolute -bottom-6 left-4 w-[15rem] animate-float rounded-2xl border border-navy/10 bg-white p-5 shadow-card sm:left-6">
+            <h3 className="font-display text-base font-bold text-navy">
               Why drivers choose Pharez
             </h3>
-            <ul className="mt-5 space-y-4">
+            <ul className="mt-4 space-y-3">
               {[
                 { v: "5.0", l: "Google rating from happy customers" },
                 { v: "12+", l: "Specialist auto services offered" },
                 { v: "Daily", l: "Open every day until 8 PM" },
               ].map((s) => (
-                <li key={s.l} className="flex items-center gap-4">
-                  <span className="font-display text-3xl font-extrabold text-gradient">
+                <li key={s.l} className="flex items-center gap-3">
+                  <span className="w-14 shrink-0 font-display text-2xl font-extrabold text-gradient">
                     {s.v}
                   </span>
-                  <span className="text-sm text-silver-dark">{s.l}</span>
+                  <span className="text-xs leading-tight text-silver">
+                    {s.l}
+                  </span>
                 </li>
               ))}
             </ul>
-            <a
-              href={telLink}
-              className="btn-primary mt-6 w-full"
-            >
-              <Phone className="h-4 w-4" /> {SITE.phone}
-            </a>
           </div>
         </motion.div>
       </div>
 
       {/* scroll cue */}
-      <div className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 sm:block">
+      <div className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:block">
         <div className="flex h-10 w-6 items-start justify-center rounded-full border-2 border-navy/20 p-1.5">
           <motion.span
             animate={{ y: [0, 8, 0] }}

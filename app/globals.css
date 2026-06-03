@@ -24,7 +24,7 @@ body {
   background: #eaeef4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #e11d2a;
+  background: linear-gradient(#f9a01a, #dc2626);
   border-radius: 8px;
 }
 
@@ -38,7 +38,7 @@ body {
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-flame-500/25 bg-flame-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-flame-600;
+    @apply inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-flame-600;
   }
 
   .heading-xl {
@@ -50,7 +50,7 @@ body {
   }
 
   .text-gradient {
-    @apply text-flame-500;
+    @apply bg-flame-gradient bg-clip-text text-transparent;
   }
 
   .btn {
@@ -58,7 +58,7 @@ body {
   }
 
   .btn-primary {
-    @apply btn bg-flame-500 text-white shadow-flame hover:scale-[1.03] hover:bg-flame-600 hover:shadow-[0_14px_50px_-10px_rgba(225,29,42,0.5)] active:scale-95;
+    @apply btn bg-flame-gradient text-white shadow-flame hover:scale-[1.03] hover:shadow-[0_14px_50px_-10px_rgba(220,38,38,0.5)] active:scale-95;
   }
 
   .btn-secondary {

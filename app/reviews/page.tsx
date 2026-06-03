@@ -122,7 +122,7 @@ export default function ReviewsPage() {
       <section className="section pt-0">
         <div className="container-px">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl bg-flame-500 p-10 text-center shadow-flame">
+            <div className="relative overflow-hidden rounded-3xl bg-flame-gradient p-10 text-center shadow-flame">
               <div className="relative">
                 <Star className="mx-auto h-10 w-10 fill-white text-white" />
                 <h2 className="mt-4 font-display text-3xl font-extrabold text-white">
